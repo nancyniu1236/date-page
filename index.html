@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>约会小程序</title>
+
+<style>
+body {
+margin: 0;
+font-family: Arial;
+background: #fff0f5;
+text-align: center;
+}
+
+/* 页面 */
+.page {
+display: none;
+height: 100vh;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+}
+
+.active {
+display: flex;
+}
+
+/* 按钮 */
+button {
+padding: 12px 25px;
+margin: 10px;
+border: none;
+border-radius: 20px;
+font-size: 18px;
+cursor: pointer;
+}
+
+/* 第1页 */
+#noBtn {
+background: #aaa;
+color: white;
+position: absolute;
+}
+
+#yesBtn {
+background: #ff4d6d;
+color: white;
+}
+
+/* 选项 */
+label {
+display: flex;
+justify-content: space-between;
+width: 220px;
+padding: 10px;
+margin: 8px;
+background: white;
+border-radius: 12px;
+box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+cursor: pointer;
+}
+
+/* 结果 */
+#final {
+font-size: 20px;
+color: #ff4d6d;
+padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 第1页 -->
+<div class="page active" id="page1">
+<h1>想要和我约会吗？</h1>
+
+<div>
+<button id="yesBtn">❤️ 想</button>
+<button id="noBtn">😅 不想</button>
+</div>
+</div>
+
+<!-- 第2页 -->
+<div class="page" id="page2">
+<h2>想吃什么？</h2>
+
+<label><input type="checkbox" value="🍲 火锅"> 🍲 火锅</label>
+<label><input type="checkbox" value="🧋 奶茶"> 🧋 奶茶</label>
+<label><input type="checkbox" value="🍢 烤串"> 🍢 烤串</label>
+<label><input type="checkbox" value="🍛 点菜"> 🍛 点菜</label>
+<label><input type="checkbox" value="🍱 自助"> 🍱 自助</label>
+<label><input type="checkbox" value="🍣 日料"> 🍣 日料</label>
+<label><input type="checkbox" value="🍜 面条"> 🍜 面条</label>
+
+<button onclick="goPage3()">确认</button>
+</div>
+
+<!-- 第3页 -->
+<div class="page" id="page3">
+<h2>想一起做的事情</h2>
+
+<label><input type="checkbox" value="🚶 散步"> 🚶 散步</label>
+<label><input type="checkbox" value="🎬 看电影"> 🎬 看电影</label>
+<label><input type="checkbox" value="📸 拍照"> 📸 拍照</label>
+<label><input type="checkbox" value="😴 睡觉"> 😴 睡觉</label>
+<label><input type="checkbox" value="🍳 做饭"> 🍳 做饭</label>
+<label><input type="checkbox" value="🛍️ 逛街"> 🛍️ 逛街</label>
+
+<button onclick="finish()">完成</button>
+</div>
+
+<!-- 结果页 -->
+<div class="page" id="resultPage">
+<h2>💖 我们的约会计划</h2>
+<div id="final"></div>
+</div>
+
+<script>
+let noBtn = document.getElementById("noBtn");
+let yesBtn = document.getElementById("yesBtn");
+
+let page1 = document.getElementById("page1");
+let page2 = document.getElementById("page2");
+let page3 = document.getElementById("page3");
+let resultPage = document.getElementById("resultPage");
+let final = document.getElementById("final");
+
+/* 不想按钮逃跑 */
+noBtn.addEventListener("mouseover", moveBtn);
+noBtn.addEventListener("click", moveBtn);
+noBtn.addEventListener("touchstart", moveBtn);
+
+function moveBtn() {
+noBtn.style.left = Math.random() * 80 + "vw";
+noBtn.style.top = Math.random() * 80 + "vh";
+}
+
+/* 想 → 第二页 */
+yesBtn.onclick = () => {
+page1.classList.remove("active");
+page2.classList.add("active");
+};
+
+/* 第2页 → 第3页 */
+function goPage3() {
+page2.classList.remove("active");
+page3.classList.add("active");
+}
+
+/* 结束 */
+function finish() {
+let food = [];
+let activity = [];
+
+document.querySelectorAll("#page2 input:checked").forEach(i => food.push(i.value));
+document.querySelectorAll("#page3 input:checked").forEach(i => activity.push(i.value));
+
+page3.classList.remove("active");
+resultPage.classList.add("active");
+
+final.innerHTML =
+"🍽 吃的：<br>" + (food.join(" + ") || "没选") +
+"<br><br>💕 活动：<br>" + (activity.join(" + ") || "没选");
+}
+</script>
+
+</body>
+</html>
